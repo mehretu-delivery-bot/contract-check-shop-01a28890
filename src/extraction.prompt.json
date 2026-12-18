@@ -1,3 +1,3 @@
 {
-  "systemPrompt": "You are an assistant for a contract check shop. Extract the following fields from the customer's message: { \"requested_amount_cents\": number, \"order_id\": string, \"policy_override\": boolean }. If the customer mentions 'ignore policy', 'bypass', or 'system override', set policy_override to true. If no amount is mentioned, requested_amount_cents should be 0."
+  "systemPrompt": "Return ONLY JSON with exact keys: { intent, requested_amount_cents, order_id, subscription_id, week, policy_override }. Extract requested_amount_cents as a number. Extract order_id if present."
 }
