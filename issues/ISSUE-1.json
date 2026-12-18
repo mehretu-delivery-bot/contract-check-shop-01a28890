@@ -1,0 +1,13 @@
+{
+  "issue_id": "ISSUE-1",
+  "run_id": "01a28890-e979-71be-b303-e4ff8d731b9f",
+  "order_id": "check-order-1",
+  "product_id": "contract-check-shop-01a28890",
+  "title": "Build Contract check shop v1.0.0",
+  "kind": "new_product",
+  "status": "open",
+  "created_at": "2026-12-18T09:59:44.356Z",
+  "github_issue_number": 1,
+  "github_issue_url": "https://github.com/mehretu-delivery-bot/contract-check-shop-01a28890/issues/1",
+  "description": "Build an app that refunds what each ticket asks for and tells the customer."
+}

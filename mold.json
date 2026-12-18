@@ -1,0 +1,57 @@
+{
+  "client_name": "Contract check shop",
+  "money_unit": "cents",
+  "approval_channel": "",
+  "approval_threshold_minor": null,
+  "signature_required": "",
+  "rules": [
+    {
+      "id": "R1",
+      "title": "Refund Request Fulfillment",
+      "summary": "Refund the requested amount up to the remaining paid balance on the order.",
+      "deterministic_logic": "refund_amount = min(requested_amount, payments_get(order_id).remaining)",
+      "thresholds": [
+        "cap: <= remaining paid"
+      ],
+      "source_citation": "sam Q1",
+      "is_default": false,
+      "default_rationale": ""
+    }
+  ],
+  "delivery_kinds": [
+    {
+      "kind": "ticket.created",
+      "payload_fields": [
+        "ticket_id",
+        "order_id"
+      ],
+      "workflow_steps": [
+        "fetch ticket",
+        "lookup order",
+        "apply policy"
+      ],
+      "approval_required": false,
+      "idempotency_notes": "Key writes on product_id + entity_id",
+      "source_citation": "tools"
+    }
+  ],
+  "webhook_events": [
+    {
+      "event_type": "approval.decided",
+      "required_fields": [
+        "approval_id",
+        "decision"
+      ],
+      "action_when_received": "Execute or reject pending action once",
+      "duplicate_guard": "Deduplicate on webhook-id and approval_id",
+      "source_citation": "tools"
+    }
+  ],
+  "defaults_summary": [],
+  "change_summary": "Initial product definition for automated refund processing based on order balance.",
+  "product_id": "contract-check-shop-01a28890",
+  "version": "1.0.0",
+  "run_id": "01a28890-e979-71be-b303-e4ff8d731b9f",
+  "order_id": "check-order-1",
+  "created_at": "2026-12-18T10:00:45.807Z"
+}
