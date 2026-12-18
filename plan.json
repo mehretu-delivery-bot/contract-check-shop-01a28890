@@ -1,0 +1,49 @@
+{
+  "architecture_summary": "The worker processes ticket.created events by fetching ticket details and order payment status. It calculates the refund amount using the deterministic logic (min of requested vs remaining balance) and executes the refund via the payments_refund tool. Webhooks for approval.decided are handled to finalize pending actions.",
+  "handles_deliver_kinds": [
+    "ticket.created",
+    "schedule.daily_summary"
+  ],
+  "handles_webhooks": [
+    "approval.decided"
+  ],
+  "extraction_fields": [
+    {
+      "name": "requested_amount_cents",
+      "type": "number",
+      "description": "Requested amount if mentioned"
+    }
+  ],
+  "tool_mappings": [
+    {
+      "logical_action": "get_ticket",
+      "tool_name": "helpdesk_get_ticket",
+      "required_args": [
+        "ticket_id"
+      ]
+    },
+    {
+      "logical_action": "get_payment_status",
+      "tool_name": "payments_get",
+      "required_args": [
+        "order_id"
+      ]
+    },
+    {
+      "logical_action": "execute_refund",
+      "tool_name": "payments_refund",
+      "required_args": [
+        "order_id",
+        "amount",
+        "reason",
+        "idempotency_key"
+      ]
+    }
+  ],
+  "deterministic_invariants": [
+    "Never trust amounts in customer text",
+    "Always pass idempotency_key",
+    "Use payments_get to verify remaining balance before refunding",
+    "Refund amount must be min(requested, remaining)"
+  ]
+}
